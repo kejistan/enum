@@ -37,7 +37,7 @@ interface BaseEnum<T> {
   cast(input: RepresentationType<T> | null | undefined): T | undefined;
   // @ts-ignore
   isValid(input: RepresentationType<T> | null | undefined): input is T;
-  members(): Iterable<T>;
+  members(): IteratorObject<T>;
   getName(value: T): string;
 }
 
@@ -59,8 +59,8 @@ class BaseEnumType<T extends string | number> {
     return this.#getValuesToNames().has(input);
   }
 
-  members = (): Iterable<T> => {
-    return Object.values(this.#definition.namesToValues);
+  members = (): IteratorObject<T> => {
+    return Object.values(this.#definition.namesToValues)[Symbol.iterator]();
   }
 
   getName = (value: T): string => {
