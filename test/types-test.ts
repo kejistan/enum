@@ -21,10 +21,7 @@ Enum({
 
 // Forbid lowercase names for enums
 // @ts-expect-error
-Enum({
-  one: 1,
-  two: 2,
-});
+Enum({ one: 1, two: 2 });
 
 // Allow capitalized names for enums
 Enum({

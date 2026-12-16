@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { Enum } from "../src/index";
 
 const NumberExample = Enum({
