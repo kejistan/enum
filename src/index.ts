@@ -71,6 +71,29 @@ class BaseEnumType<T extends string | number> {
     this.#definition = {
       namesToValues: Object.freeze(definition),
     };
+
+    Object.defineProperties(this, {
+      cast: {
+        enumerable: false,
+        writable: false,
+        configurable: false,
+      },
+      isValid: {
+        enumerable: false,
+        writable: false,
+        configurable: false,
+      },
+      members: {
+        enumerable: false,
+        writable: false,
+        configurable: false,
+      },
+      getName: {
+        enumerable: false,
+        writable: false,
+        configurable: false,
+      },
+    })
   }
 
   #definition: EnumDefinition;
