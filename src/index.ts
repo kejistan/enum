@@ -47,7 +47,7 @@ type EnumDefinition = {
 };
 
 class BaseEnumType<T extends string | number> {
-  cast(input: string | number | null | undefined): T | undefined {
+  cast = (input: string | number | null | undefined): T | undefined => {
     if (this.isValid(input)) {
       return input;
     }
@@ -55,15 +55,15 @@ class BaseEnumType<T extends string | number> {
     return undefined;
   }
 
-  isValid(input: string | number | null | undefined): input is T {
+  isValid = (input: string | number | null | undefined): input is T => {
     return this.#getValuesToNames().has(input);
   }
 
-  members(): Iterable<T> {
+  members = (): Iterable<T> => {
     return Object.values(this.#definition.namesToValues);
   }
 
-  getName(value: T): string {
+  getName = (value: T): string => {
     return this.#getValuesToNames().get(value)!;
   }
 
